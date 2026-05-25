@@ -9,9 +9,11 @@ package com.mycompany.registrationandloginfeature;
  * @author Student
  */
 import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class RegistrationAndLoginFeature {
-     public static void main(String[] args) {
+    public static void main(String[] args) {
         
         Scanner input = new Scanner(System.in);
         
@@ -85,7 +87,7 @@ public class RegistrationAndLoginFeature {
         loginPassword = input.nextLine();
         
         if (loginUsername.equals(username) && loginPassword.equals(password) ) {
-            message = "Welcome " + firstName + ""  +  lastName + ", " + "it is great to see you again.";
+            message = "Welcome " + firstName + " "  +  lastName + ", " + "it is great to see you again.";
     }else{ 
         message = "Username or password incorrect, please try again";
     }
@@ -95,6 +97,134 @@ public class RegistrationAndLoginFeature {
         System.out.println("Login password : " + loginPassword);
         System.out.println("Message : " + message);
         
-input.close();
+         //After a successful login,the user should be able to send messages
+        if (loginUsername.equals(username) && loginPassword.equals(password) ) {
+            System.out.println("Welcome to QuickChat");
+            
+            int userOptions = 0;
+            int numberOfMessages =0;
+            int messageCount =0;
+            String messageA = "" ;
+            String messageB = "";
+            String messageC = "";
+            
+            System.out.print("How many messages do you wish to send: ");
+            numberOfMessages = input.nextInt();
+            input.nextLine();
+            
+            while (userOptions != 3) {
+            System.out.println("\n---MENU---");
+            System.out.println("1. Send Messages");
+            System.out.println("2. Coming Soon");
+            System.out.println("3. Quit");
+            
+            System.out.print("Options :");
+            userOptions = input.nextInt();
+            input.nextLine();
+            
+            if (userOptions == 1) {
+                messageA = "Send Message";
+            }
+            if (userOptions == 2) {
+                messageB = "Coming Soon";
+            }
+            if (userOptions == 3) {
+                messageC = "Quit";
+                System.out.println("Total messages sent: " + messageCount);
+            }
+        
+        if (userOptions == 1) {
+            messageA = "Send Messages";
+            
+            for (int i = 0;i < numberOfMessages;i++){
+        
+        long messageID;
+        String messageHash = "";
+        String recipient;
+        String messagee;
+        
+        messageID = (long)(Math.random() * 9000000000L) + 1000000000L;
+        
+         System.out.print(
+        "Enter recipient number : ");
+        recipient = input.nextLine();
+
+        if(recipient.matches("\\+27[0-9]{9}")){
+
+            System.out.print(
+            "Enter message : ");
+            messagee = input.nextLine();
+            
+               if (messagee.length() > 250) {
+                   System.out.println("Please enter a message of less than 250 characters.");
+        } else {
+            System.out.println("Message Sent");
+        }
+        
+        String[] words;
+        words = messagee.split(" ");
+        String firstWord;
+        String lastWord;
+        firstWord = words[0];
+        lastWord = words[words.length - 1];
+        messageHash = (String.valueOf(messageID).substring(0, 2) + ":" + messageCount + ":" + firstWord + lastWord).toUpperCase();
+        
+        int messageOption;
+        
+            System.out.println("\n---MESSAGE OPTIONS---");
+            System.out.println("1. Send Message");
+            System.out.println("2. Disregard Message");
+            System.out.println("3. Store Message To Send Later");
+            
+            System.out.print("Choose option : ");
+            messageOption = input.nextInt();
+            input.nextLine();
+            
+            if (messageOption == 1) {
+            System.out.println("Message successfully sent");
+            messageCount++;
+            
+            System.out.println("Message ID : " + messageID);
+            System.out.println("Message Hash : " + messageHash);
+            System.out.println("Recipient : " + recipient);
+            System.out.println("Message : " + messagee);
+        
+            }
+            if (messageOption == 2 ) {
+                System.out.println("Press 0 to delete the message");
+                System.out.print("Press 0 to delete the message : ");
+                int deleteMessage;
+                
+                deleteMessage = input.nextInt();
+                input.nextLine();
+                if(deleteMessage == 0){
+                    System.out.println("Message deleted");
+                }
+            }
+            if (messageOption == 3) {
+                
+                try {
+                    FileWriter file = new FileWriter("StoredMessage.json", true);
+                    String jsonMessage = "{\n" + "\"MessageID\":\"" + messageID + "\",\n" + "\"MessageHash\":\"" + messageHash + "\",\n" + "\"Recipient\":\"" + recipient + "\",\n" + "\"Message\":\"" + messagee + "\"\n" + "}\n";
+                    
+                     file.write(jsonMessage);
+                     file.close();
+                     
+                     System.out.println("Message successfully stored");
+                     System.out.println("Message ID : " + messageID);
+                     System.out.println("Message Hash : " + messageHash);
+                     System.out.println("Recipient : " + recipient);
+                     System.out.println("Message : " + messagee);
+                     
+                } catch (IOException e) {
+                     System.out.println("Error storing message");
+                }
+            }
+        }
+            }
+        }
+            }
+        }
     }
 }
+
